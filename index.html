@@ -56,8 +56,8 @@
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
         /* Generic Utilities */
-        .container-custom { max-w-7xl mx-auto px-4 sm:px-6 lg:px-8; }
-        .text-truncate-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .container-custom { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8; }
+        .text-truncate-2 { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
         
         /* Product Card Hover effects */
         .product-card .action-buttons { opacity: 0; transform: translateY(10px); transition: all 0.3s ease; }
@@ -529,25 +529,21 @@
             </a>
             
             <!-- Small Banner (3 cols - Premium App Promo) -->
-            <div class="md:col-span-3 h-[250px] relative rounded-lg overflow-hidden bg-gradient-to-br from-nexa-dark to-[#1e1b4b] flex flex-col justify-center items-start text-left p-8 border border-nexa-border shadow-lg group">
+            <div class="md:col-span-3 min-h-[250px] relative rounded-lg overflow-hidden bg-gradient-to-br from-nexa-dark to-[#1e1b4b] flex flex-col justify-center items-start text-left p-6 lg:p-8 border border-nexa-border shadow-lg group">
                 <!-- Decorative Background Elements -->
                 <div class="absolute -right-8 -top-8 w-32 h-32 bg-nexa-primary/20 rounded-full blur-2xl group-hover:bg-nexa-primary/30 transition-colors"></div>
                 <div class="absolute -left-8 -bottom-8 w-24 h-24 bg-nexa-accent/20 rounded-full blur-xl group-hover:bg-nexa-accent/30 transition-colors"></div>
                 
-                <div class="relative z-10">
-                    <div class="flex items-center gap-2 mb-2">
-                        <i class="ph-fill ph-device-mobile text-nexa-primary text-2xl"></i>
-                        <span class="text-nexa-primary font-bold tracking-widest text-[10px] uppercase">NexaMarket App</span>
-                    </div>
-                    <h3 class="text-white text-2xl font-bold mb-2 leading-tight">Shop Anywhere,<br>Anytime.</h3>
-                    <p class="text-nexa-light/80 text-xs mb-5 max-w-[200px] leading-relaxed">Get 20% off your first in-app purchase with code <span class="text-white font-bold select-all">APP20</span>.</p>
+                <div class="relative z-10 w-full">
+                    <h3 class="text-white text-xl lg:text-2xl font-bold mb-2 leading-tight">Shop Anywhere,<br>Anytime.</h3>
+                    <p class="text-nexa-light/80 text-[11px] lg:text-xs mb-4 max-w-[200px] leading-relaxed">Get 20% off your first in-app purchase with code <span class="text-white font-bold select-all">APP20</span>.</p>
                     
-                    <div class="flex gap-3">
-                        <a href="#" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white rounded p-2 flex items-center justify-center transition-colors backdrop-blur-sm tooltip-trigger" title="Download on App Store">
-                            <i class="ph-fill ph-apple-logo text-xl"></i>
+                    <div class="flex flex-row gap-3 relative z-20">
+                        <a href="#" class="hover:opacity-80 transition-opacity inline-block" title="Download on App Store">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="Download on the App Store" class="h-10 w-auto">
                         </a>
-                        <a href="#" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white rounded p-2 flex items-center justify-center transition-colors backdrop-blur-sm tooltip-trigger" title="Get it on Google Play">
-                            <i class="ph-fill ph-google-play-logo text-xl text-nexa-success"></i>
+                        <a href="#" class="hover:opacity-80 transition-opacity inline-block" title="Get it on Google Play">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" class="h-10 w-auto">
                         </a>
                     </div>
                 </div>
@@ -906,7 +902,7 @@
                     <div class="product-card group relative flex flex-col h-full hover:shadow-hover transition-shadow bg-white rounded p-3 lg:p-4 border border-transparent hover:border-nexa-border">
                         <span class="absolute top-2 left-2 bg-nexa-primary text-white text-[10px] font-bold px-1.5 py-0.5 rounded z-20">NEW</span>
                         <div class="relative h-40 lg:h-48 mb-3 overflow-hidden rounded bg-nexa-light flex items-center justify-center">
-                            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300&q=80" alt="T-Shirt" class="max-w-full max-h-full object-contain primary-img mix-blend-multiply">
+                            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300&q=80" alt="T-Shirt" class="max-w-full max-h-full object-contain mix-blend-multiply">
                             <div class="action-buttons absolute bottom-2 left-0 right-0 flex justify-center gap-2 z-20">
                                 <button class="w-8 h-8 lg:w-9 lg:h-9 bg-white rounded-full shadow border border-nexa-border flex items-center justify-center text-nexa-dark hover:bg-nexa-primary hover:text-white transition-colors"><i class="ph ph-shopping-cart text-base lg:text-lg"></i></button>
                                 <button class="w-8 h-8 lg:w-9 lg:h-9 bg-white rounded-full shadow border border-nexa-border flex items-center justify-center text-nexa-dark hover:bg-nexa-accent hover:text-white transition-colors"><i class="ph ph-heart text-base lg:text-lg"></i></button>
@@ -927,7 +923,7 @@
                     <div class="product-card group relative flex flex-col h-full hover:shadow-hover transition-shadow bg-white rounded p-3 lg:p-4 border border-transparent hover:border-nexa-border">
                         <span class="absolute top-2 left-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded z-20">-30%</span>
                         <div class="relative h-40 lg:h-48 mb-3 overflow-hidden rounded bg-nexa-light flex items-center justify-center">
-                            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=300&q=80" alt="Jacket" class="max-w-full max-h-full object-contain primary-img mix-blend-multiply">
+                            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=300&q=80" alt="Jacket" class="max-w-full max-h-full object-contain mix-blend-multiply">
                             <div class="action-buttons absolute bottom-2 left-0 right-0 flex justify-center gap-2 z-20">
                                 <button class="w-8 h-8 lg:w-9 lg:h-9 bg-white rounded-full shadow border border-nexa-border flex items-center justify-center text-nexa-dark hover:bg-nexa-primary hover:text-white transition-colors"><i class="ph ph-shopping-cart text-base lg:text-lg"></i></button>
                                 <button class="w-8 h-8 lg:w-9 lg:h-9 bg-white rounded-full shadow border border-nexa-border flex items-center justify-center text-nexa-dark hover:bg-nexa-accent hover:text-white transition-colors"><i class="ph ph-heart text-base lg:text-lg"></i></button>
@@ -949,7 +945,7 @@
                     <div class="product-card group relative flex flex-col h-full hover:shadow-hover transition-shadow bg-white rounded p-3 lg:p-4 border border-transparent hover:border-nexa-border flex">
                         <div class="relative h-40 lg:h-48 mb-3 overflow-hidden rounded bg-nexa-light flex items-center justify-center">
                             <!-- Using a placeholder pattern as generic product fallback -->
-                            <img src="https://images.unsplash.com/photo-1584916201218-f4242ceb4809?w=300&q=80" alt="Bag" class="max-w-full max-h-full object-contain primary-img mix-blend-multiply">
+                            <img src="https://images.unsplash.com/photo-1584916201218-f4242ceb4809?w=300&q=80" alt="Bag" class="max-w-full max-h-full object-contain mix-blend-multiply">
                             <div class="action-buttons absolute bottom-2 left-0 right-0 flex justify-center gap-2 z-20">
                                 <button class="w-8 h-8 lg:w-9 lg:h-9 bg-white rounded-full shadow border border-nexa-border flex items-center justify-center text-nexa-dark hover:bg-nexa-primary hover:text-white transition-colors"><i class="ph ph-shopping-cart text-base lg:text-lg"></i></button>
                                 <button class="w-8 h-8 lg:w-9 lg:h-9 bg-white rounded-full shadow border border-nexa-border flex items-center justify-center text-nexa-dark hover:bg-nexa-accent hover:text-white transition-colors"><i class="ph ph-heart text-base lg:text-lg"></i></button>
@@ -969,7 +965,7 @@
                     <!-- Product 4 -->
                     <div class="product-card group relative flex flex-col h-full hover:shadow-hover transition-shadow bg-white rounded p-3 lg:p-4 border border-transparent hover:border-nexa-border flex">
                         <div class="relative h-40 lg:h-48 mb-3 overflow-hidden rounded bg-nexa-light flex items-center justify-center">
-                            <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=300&q=80" alt="Glasses" class="max-w-full max-h-full object-contain primary-img mix-blend-multiply">
+                            <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=300&q=80" alt="Glasses" class="max-w-full max-h-full object-contain mix-blend-multiply">
                             <div class="action-buttons absolute bottom-2 left-0 right-0 flex justify-center gap-2 z-20">
                                 <button class="w-8 h-8 lg:w-9 lg:h-9 bg-white rounded-full shadow border border-nexa-border flex items-center justify-center text-nexa-dark hover:bg-nexa-primary hover:text-white transition-colors"><i class="ph ph-shopping-cart text-base lg:text-lg"></i></button>
                                 <button class="w-8 h-8 lg:w-9 lg:h-9 bg-white rounded-full shadow border border-nexa-border flex items-center justify-center text-nexa-dark hover:bg-nexa-accent hover:text-white transition-colors"><i class="ph ph-heart text-base lg:text-lg"></i></button>
@@ -1069,20 +1065,12 @@
                 </form>
 
                 <h4 class="font-bold text-nexa-dark mb-3 text-sm">Download Our App</h4>
-                <div class="flex gap-2">
-                    <a href="#" class="bg-nexa-dark text-white rounded px-3 py-1.5 flex items-center gap-2 hover:bg-black transition-colors">
-                        <i class="ph-fill ph-apple-logo text-xl"></i>
-                        <div class="flex flex-col">
-                            <span class="text-[8px] uppercase leading-none text-gray-300">Download on the</span>
-                            <span class="text-xs font-semibold leading-tight">App Store</span>
-                        </div>
+                <div class="flex flex-wrap gap-3 mt-1">
+                    <a href="#" class="hover:opacity-80 transition-opacity inline-block" title="Download on App Store">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="Download on the App Store" class="h-10 w-auto">
                     </a>
-                    <a href="#" class="bg-nexa-dark text-white rounded px-3 py-1.5 flex items-center gap-2 hover:bg-black transition-colors">
-                        <i class="ph-fill ph-google-play-logo text-xl text-nexa-success"></i>
-                        <div class="flex flex-col">
-                            <span class="text-[8px] uppercase leading-none text-gray-300">Get it on</span>
-                            <span class="text-xs font-semibold leading-tight">Google Play</span>
-                        </div>
+                    <a href="#" class="hover:opacity-80 transition-opacity inline-block" title="Get it on Google Play">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" class="h-10 w-auto">
                     </a>
                 </div>
             </div>
@@ -1103,16 +1091,23 @@
 
                 <!-- Copyright -->
                 <div class="text-gray-400 text-xs md:text-sm text-center">
-                    &copy; 2026 NexaMarket. All Rights Reserved. Designed according to specification.
+                    &copy; 2026 NexaMarket. All Rights Reserved.
                 </div>
 
                 <!-- Payments -->
-                <div class="flex items-center gap-2 opacity-70 hover:opacity-100 transition-opacity">
-                    <!-- Text placeholders for payment icons to keep generic HTML -->
-                    <span class="bg-white px-2 py-1 rounded text-[#1434CB] font-bold text-xs border border-gray-300">VISA</span>
-                    <span class="bg-white px-2 py-1 rounded text-[#EB001B] font-bold text-xs border border-gray-300 italic tracking-tighter">MasterCard</span>
-                    <span class="bg-white px-2 py-1 rounded text-[#00457C] font-bold text-xs border border-gray-300 italic tracking-tight">PayPal</span>
-                    <span class="bg-white px-2 py-1 rounded text-orange-500 font-bold text-xs border border-gray-300 text-[10px]">Discover</span>
+                <div class="flex items-center gap-2 ">
+                    <div class="bg-white px-2 py-1.5 rounded flex items-center justify-center border border-gray-300 h-8">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Visa_Inc._logo_%282021%E2%80%93present%29.svg" alt="Visa" class="h-4 w-auto object-contain">
+                    </div>
+                    <div class="bg-white px-2 py-1.5 rounded flex items-center justify-center border border-gray-300 h-8">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="MasterCard" class="h-5 w-auto object-contain">
+                    </div>
+                    <div class="bg-white px-2 py-1.5 rounded flex items-center justify-center border border-gray-300 h-8">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal" class="h-4 w-auto object-contain">
+                    </div>
+                    <div class="bg-white px-2 py-1.5 rounded flex items-center justify-center border border-gray-300 h-8">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/57/Discover_Card_logo.svg" alt="Discover" class="h-4 w-auto object-contain">
+                    </div>
                 </div>
             </div>
         </div>
