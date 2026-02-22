@@ -84,7 +84,7 @@
     <!-- ==========================================
          HEADER
     =========================================== -->
-    <header class="w-full bg-white relative z-50 shadow-sm">
+    <header class="w-full bg-white relative z-50 shadow-sm" x-data="{ mobileMenuOpen: false }">
         <!-- 1. Top Promo Bar -->
         <div class="bg-nexa-dark text-white text-xs py-2 w-full">
             <div class="max-w-[1400px] mx-auto px-4 flex justify-between items-center">
@@ -123,22 +123,29 @@
         </div>
 
         <!-- 3. Main Search Header -->
-        <div class="py-6 border-b border-nexa-border">
-            <div class="max-w-[1400px] mx-auto px-4 flex items-center justify-between gap-8">
-                <!-- Logo -->
-                <a href="index.html" class="flex items-center gap-2 group flex-shrink-0">
-                    <div class="w-10 h-10 bg-nexa-primary rounded-lg flex items-center justify-center text-white transform group-hover:rotate-12 transition-transform">
-                        <i class="ph ph-shopping-bag-open text-2xl"></i>
-                    </div>
-                    <div>
-                        <h1 class="text-2xl font-extrabold text-nexa-dark tracking-tight leading-none">NexaMarket<span class="text-nexa-primary">.</span></h1>
-                        <span class="text-[10px] uppercase font-bold text-nexa-muted tracking-widest">Premium Store</span>
-                    </div>
-                </a>
+        <div class="py-4 lg:py-6 border-b border-nexa-border">
+            <div class="max-w-[1400px] mx-auto px-4 flex flex-wrap items-center justify-between gap-4 lg:gap-8">
+                
+                <div class="flex items-center gap-3">
+                    <!-- Mobile Menu Hamburger -->
+                    <button @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden text-2xl text-nexa-dark p-1 rounded hover:bg-nexa-light transition-colors">
+                        <i class="ph" :class="mobileMenuOpen ? 'ph-x' : 'ph-list'"></i>
+                    </button>
+                    <!-- Logo -->
+                    <a href="index.html" class="flex items-center gap-2 group flex-shrink-0">
+                        <div class="w-8 h-8 lg:w-10 lg:h-10 bg-nexa-primary rounded-lg flex items-center justify-center text-white transform group-hover:rotate-12 transition-transform">
+                            <i class="ph ph-shopping-bag-open text-xl lg:text-2xl"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-xl lg:text-2xl font-extrabold text-nexa-dark tracking-tight leading-none">NexaMarket<span class="text-nexa-primary">.</span></h1>
+                            <span class="text-[8px] lg:text-[10px] uppercase font-bold text-nexa-muted tracking-widest hidden sm:block">Premium Store</span>
+                        </div>
+                    </a>
+                </div>
 
-                <!-- Search Bar (Advanced) -->
-                <div class="flex-grow max-w-3xl hidden md:flex">
-                    <div class="flex w-full border-2 border-nexa-primary rounded-full overflow-hidden bg-white">
+                <!-- Search Bar (Advanced) Desktop -->
+                <div class="flex-grow max-w-3xl hidden lg:flex">
+                    <div class="flex w-full border-2 border-nexa-primary rounded-full overflow-hidden bg-white h-[46px]">
                         <!-- Category Dropdown -->
                         <div class="relative flex-shrink-0 bg-nexa-light border-r border-nexa-primary group" x-data="{ open: false }" @click.away="open = false">
                             <button @click="open = !open" class="px-4 py-3 text-sm font-medium text-nexa-dark hover:text-nexa-primary flex items-center gap-2 min-w-[140px] justify-between h-full">
@@ -170,21 +177,26 @@
                 </div>
 
                 <!-- User Actions -->
-                <div class="flex items-center gap-6 flex-shrink-0">
+                <div class="flex items-center gap-4 lg:gap-6 flex-shrink-0">
                     <a href="#" class="flex flex-col items-center text-nexa-dark hover:text-nexa-primary transition-colors text-sm font-medium hidden lg:flex">
                         <i class="ph ph-arrows-left-right text-2xl font-light mb-1"></i>
                         Compare
                     </a>
-                    <a href="#" class="flex flex-col items-center text-nexa-dark hover:text-nexa-primary transition-colors text-sm font-medium relative overflow-visible">
+                    <a href="#" class="flex flex-col items-center text-nexa-dark hover:text-nexa-primary transition-colors text-sm font-medium relative overflow-visible hidden sm:flex">
                         <i class="ph ph-heart text-2xl font-light mb-1"></i>
                         Wishlist
                         <span class="absolute top-0 right-1 w-4 h-4 rounded-full bg-nexa-accent text-white text-[10px] font-bold flex items-center justify-center transform translate-x-1/2 -translate-y-1/2 border-2 border-white">0</span>
                     </a>
-                    <a href="#" class="flex flex-col items-center text-nexa-dark hover:text-nexa-primary transition-colors text-sm font-medium">
+                    <a href="#" class="flex flex-col items-center text-nexa-dark hover:text-nexa-primary transition-colors text-sm font-medium hidden sm:flex">
                         <i class="ph ph-user text-2xl font-light mb-1"></i>
                         Sign In
                     </a>
-                    <a href="#" class="flex items-center gap-3 bg-nexa-light p-2 rounded-lg border border-nexa-border hover:border-nexa-primary transition-colors group cursor-pointer">
+                    <!-- Mobile Only User Icons -->
+                    <a href="#" class="sm:hidden text-nexa-dark hover:text-nexa-primary transition-colors">
+                        <i class="ph ph-user text-2xl"></i>
+                    </a>
+                    
+                    <a href="#" class="flex items-center gap-2 lg:gap-3 bg-nexa-light p-2 rounded-lg border border-nexa-border hover:border-nexa-primary transition-colors group cursor-pointer">
                         <div class="relative">
                             <i class="ph ph-shopping-cart text-3xl text-nexa-dark group-hover:text-nexa-primary transition-colors font-light"></i>
                             <span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-nexa-primary text-white text-[10px] font-bold flex items-center justify-center border-2 border-white">3</span>
@@ -195,68 +207,101 @@
                         </div>
                     </a>
                 </div>
+
+                <!-- Mobile Search Bar -->
+                <div class="w-full mt-2 lg:hidden flex-grow order-last">
+                    <div class="flex w-full border-2 border-nexa-primary rounded overflow-hidden bg-white h-10">
+                        <input type="text" placeholder="Search..." class="w-full px-3 text-sm text-nexa-dark border-none focus:ring-0">
+                        <button class="bg-nexa-primary text-white px-4 font-semibold hover:bg-nexa-hover transition-colors flex items-center justify-center">
+                            <i class="ph ph-magnifying-glass text-lg"></i>
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
 
         <!-- 4. Main Menu Bar -->
-        <nav class="bg-nexa-dark w-full text-white">
-            <div class="max-w-[1400px] mx-auto px-4 flex items-center justify-between">
+        <nav class="bg-nexa-dark w-full text-white absolute lg:relative top-full left-0 z-40 transition-all duration-300 origin-top shadow-lg lg:shadow-none"
+             :class="mobileMenuOpen ? 'scale-y-100 opacity-100' : 'scale-y-0 opacity-0 lg:scale-y-100 lg:opacity-100'">
+            <div class="max-w-[1400px] mx-auto lg:px-4 flex flex-col lg:flex-row lg:items-center justify-between">
                 <!-- Links -->
-                <ul class="flex items-center">
-                    <li><a href="#" class="px-5 py-4 block text-sm font-semibold hover:bg-white/10 transition-colors bg-nexa-primary">Home</a></li>
-                    <li class="relative group">
-                        <a href="#" class="px-5 py-4 block text-sm font-semibold hover:bg-white/10 transition-colors flex items-center gap-1 group-hover:bg-white/10 group-hover:text-white">
+                <ul class="flex flex-col lg:flex-row lg:items-center w-full lg:w-auto divide-y divide-white/10 lg:divide-y-0">
+                    <li class="w-full lg:w-auto"><a href="#" class="px-5 py-4 w-full flex text-sm font-semibold hover:bg-white/10 transition-colors bg-nexa-primary justify-between lg:justify-start">Home</a></li>
+                    <li class="relative group h-full flex items-center">
+                        <a href="#" class="px-5 py-4 block text-sm font-semibold hover:bg-white/10 transition-colors flex items-center gap-1 h-full relative">
                             Features <i class="ph ph-caret-down text-xs transition-transform group-hover:rotate-180"></i>
+                            <!-- Subtle indicator line -->
+                            <span class="absolute bottom-0 left-0 w-full h-1 bg-nexa-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
                         </a>
                         <!-- Hot Badge -->
-                        <span class="absolute top-1 right-2 bg-nexa-accent text-white text-[9px] font-bold px-1.5 rounded uppercase transform rotate-12 z-10 pointer-events-none">Hot</span>
-                        <!-- Features Dropdown -->
-                        <div class="absolute top-full left-0 w-48 bg-white text-nexa-dark border border-t-0 border-nexa-primary shadow-xl rounded-b opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform origin-top translate-y-2 group-hover:translate-y-0 z-50">
-                            <ul class="py-2">
-                                <li><a href="#" class="block px-5 py-2 hover:bg-nexa-light hover:text-nexa-primary hover:pl-6 transition-all font-medium text-sm">Mega Menu Layout</a></li>
-                                <li><a href="#" class="block px-5 py-2 hover:bg-nexa-light hover:text-nexa-primary hover:pl-6 transition-all font-medium text-sm border-t border-gray-100">RTL Support</a></li>
-                                <li><a href="#" class="block px-5 py-2 hover:bg-nexa-light hover:text-nexa-primary hover:pl-6 transition-all font-medium text-sm border-t border-gray-100">Multiple Headers</a></li>
-                                <li><a href="#" class="block px-5 py-2 hover:bg-nexa-light hover:text-nexa-primary hover:pl-6 transition-all font-medium text-sm border-t border-gray-100">Theme Options</a></li>
+                        <span class="absolute top-2 right-2 bg-nexa-accent text-white text-[9px] font-bold px-1.5 rounded uppercase transform rotate-12 z-10 pointer-events-none">Hot</span>
+                        
+                        <!-- Features Dropdown (Premium Dark) -->
+                        <div class="absolute top-full left-0 w-56 bg-nexa-dark text-gray-300 shadow-2xl rounded-b-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top -translate-y-2 group-hover:translate-y-0 z-[100] border-t-2 border-nexa-primary overflow-hidden">
+                            <ul class="py-2 flex flex-col">
+                                <li>
+                                    <a href="#" class="flex items-center gap-3 px-6 py-3 hover:bg-nexa-primary hover:text-white transition-all font-medium text-sm group/link">
+                                        <i class="ph-fill ph-layout text-nexa-primary group-hover/link:text-white transition-colors"></i> Mega Menu Layout
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" class="flex items-center gap-3 px-6 py-3 hover:bg-nexa-primary hover:text-white transition-all font-medium text-sm border-t border-white/5 group/link">
+                                        <i class="ph-fill ph-text-align-right text-nexa-primary group-hover/link:text-white transition-colors"></i> RTL Support
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" class="flex items-center gap-3 px-6 py-3 hover:bg-nexa-primary hover:text-white transition-all font-medium text-sm border-t border-white/5 group/link">
+                                        <i class="ph-fill ph-columns text-nexa-primary group-hover/link:text-white transition-colors"></i> Multiple Headers
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" class="flex items-center gap-3 px-6 py-3 hover:bg-nexa-primary hover:text-white transition-all font-medium text-sm border-t border-white/5 group/link">
+                                        <i class="ph-fill ph-palette text-nexa-primary group-hover/link:text-white transition-colors"></i> Theme Options
+                                    </a>
+                                </li>
                             </ul>
                         </div>
                     </li>
-                    <li class="relative group">
-                        <a href="#" class="px-5 py-4 block text-sm font-semibold hover:bg-white/10 transition-colors flex items-center gap-1 group-hover:bg-white/10 group-hover:text-white">
+                    <li class="relative group h-full flex items-center">
+                        <a href="#" class="px-5 py-4 block text-sm font-semibold hover:bg-white/10 transition-colors flex items-center gap-1 h-full relative">
                             Shop <i class="ph ph-caret-down text-xs transition-transform group-hover:rotate-180"></i>
+                            <!-- Subtle indicator line -->
+                            <span class="absolute bottom-0 left-0 w-full h-1 bg-nexa-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
                         </a>
-                        <span class="absolute top-1 right-2 bg-nexa-primary text-white text-[9px] font-bold px-1.5 rounded uppercase z-10 pointer-events-none">Sale</span>
-                        <!-- Shop Dropdown (More Complex) -->
-                        <div class="absolute top-full left-0 w-60 bg-white text-nexa-dark border border-t-0 border-nexa-primary shadow-xl rounded-b opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform origin-top translate-y-2 group-hover:translate-y-0 z-50">
-                            <div class="flex flex-col">
-                                <a href="#" class="flex px-5 py-3 hover:bg-nexa-light hover:text-nexa-primary transition-colors border-b border-gray-100 group/item">
+                        <span class="absolute top-2 right-2 bg-nexa-primary text-white text-[9px] font-bold px-1.5 rounded uppercase z-10 pointer-events-none">Sale</span>
+                        
+                        <!-- Shop Dropdown (Premium Dark) -->
+                        <div class="absolute top-full left-0 w-64 bg-nexa-dark text-gray-300 shadow-2xl rounded-b-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top -translate-y-2 group-hover:translate-y-0 z-[100] border-t-2 border-nexa-primary overflow-hidden">
+                            <div class="flex flex-col py-2">
+                                <a href="#" class="flex px-6 py-3 hover:bg-nexa-primary hover:text-white transition-colors border-b border-white/5 group/item">
                                     <div class="flex-grow">
-                                        <h4 class="font-bold text-sm mb-0.5">Category Grid</h4>
-                                        <p class="text-xs text-nexa-muted">3, 4, or 5 columns</p>
+                                        <h4 class="font-bold text-sm mb-0.5 text-white">Category Grid</h4>
+                                        <p class="text-[11px] text-gray-400 group-hover/item:text-blue-100 transition-colors">3, 4, or 5 columns display</p>
                                     </div>
-                                    <i class="ph ph-arrow-right self-center opacity-0 group-hover/item:opacity-100 group-hover/item:translate-x-1 transition-all"></i>
+                                    <i class="ph ph-arrow-right self-center opacity-0 group-hover/item:opacity-100 group-hover/item:translate-x-1 transition-all text-white"></i>
                                 </a>
-                                <a href="#" class="flex px-5 py-3 hover:bg-nexa-light hover:text-nexa-primary transition-colors border-b border-gray-100 group/item">
+                                <a href="#" class="flex px-6 py-3 hover:bg-nexa-primary hover:text-white transition-colors border-b border-white/5 group/item">
                                     <div class="flex-grow">
-                                        <h4 class="font-bold text-sm mb-0.5">List View</h4>
-                                        <p class="text-xs text-nexa-muted">Detailed product info</p>
+                                        <h4 class="font-bold text-sm mb-0.5 text-white">List View</h4>
+                                        <p class="text-[11px] text-gray-400 group-hover/item:text-blue-100 transition-colors">Detailed product information</p>
                                     </div>
-                                    <i class="ph ph-arrow-right self-center opacity-0 group-hover/item:opacity-100 group-hover/item:translate-x-1 transition-all"></i>
+                                    <i class="ph ph-arrow-right self-center opacity-0 group-hover/item:opacity-100 group-hover/item:translate-x-1 transition-all text-white"></i>
                                 </a>
-                                <a href="#" class="flex px-5 py-3 hover:bg-nexa-light hover:text-nexa-primary transition-colors group/item relative">
+                                <a href="#" class="flex px-6 py-3 hover:bg-nexa-primary hover:text-white transition-colors group/item relative">
                                     <div class="flex-grow">
-                                        <h4 class="font-bold text-sm mb-0.5 mt-1">Product Detail</h4>
-                                        <p class="text-xs text-nexa-muted">Advanced galleries</p>
+                                        <h4 class="font-bold text-sm mb-0.5 text-white mt-1">Product Detail</h4>
+                                        <p class="text-[11px] text-gray-400 group-hover/item:text-blue-100 transition-colors">Advanced gallery layouts</p>
                                     </div>
-                                    <span class="absolute top-2 right-4 bg-red-500 text-white text-[10px] font-bold px-1 rounded uppercase">New</span>
-                                    <i class="ph ph-arrow-right self-center opacity-0 group-hover/item:opacity-100 group-hover/item:translate-x-1 transition-all"></i>
+                                    <span class="absolute top-3 right-6 bg-red-500 text-white text-[9px] font-bold px-1.5 rounded-sm uppercase tracking-wide shadow-sm">New</span>
+                                    <i class="ph ph-arrow-right self-center opacity-0 group-hover/item:opacity-100 group-hover/item:translate-x-1 transition-all text-white"></i>
                                 </a>
                             </div>
                         </div>
                     </li>
-                    <li><a href="#" class="px-5 py-4 block text-sm font-semibold hover:bg-white/10 transition-colors">Categories</a></li>
-                    <li><a href="#" class="px-5 py-4 block text-sm font-semibold hover:bg-white/10 transition-colors">Blog</a></li>
-                    <li><a href="#" class="px-5 py-4 block text-sm font-semibold hover:bg-white/10 transition-colors">About Us</a></li>
-                    <li><a href="#" class="px-5 py-4 block text-sm font-semibold hover:bg-white/10 transition-colors">Contact Us</a></li>
+                    <li class="w-full lg:w-auto"><a href="#" class="px-5 py-4 w-full block text-sm font-semibold hover:bg-white/10 transition-colors">Categories</a></li>
+                    <li class="w-full lg:w-auto"><a href="#" class="px-5 py-4 w-full block text-sm font-semibold hover:bg-white/10 transition-colors">Blog</a></li>
+                    <li class="w-full lg:w-auto"><a href="#" class="px-5 py-4 w-full block text-sm font-semibold hover:bg-white/10 transition-colors">About Us</a></li>
+                    <li class="w-full lg:w-auto"><a href="#" class="px-5 py-4 w-full block text-sm font-semibold hover:bg-white/10 transition-colors">Contact Us</a></li>
                 </ul>
 
                 <!-- Trending Ticker -->
@@ -306,11 +351,6 @@
                             </div>
                         </li>
                         <li class="dept-menu-item relative flex flex-col">
-                            <a href="#" class="flex items-center justify-between p-4 px-5 hover:text-nexa-primary hover:bg-nexa-light transition-colors">
-                                <span class="flex items-center gap-3"><i class="ph ph-camera text-xl text-nexa-muted"></i> Cameras & Photo</span>
-                            </a>
-                        </li>
-                        <li class="dept-menu-item relative flex flex-col">
                             <a href="#" @click.prevent="openDept = openDept === 'tv' ? null : 'tv'" class="flex items-center justify-between p-4 px-5 hover:text-nexa-primary hover:bg-nexa-light transition-colors">
                                 <span class="flex items-center gap-3"><i class="ph ph-television text-xl text-nexa-muted"></i> TV & Audio</span>
                                 <i class="ph ph-caret-right text-nexa-muted transition-transform duration-200" :class="openDept === 'tv' ? 'rotate-90' : ''"></i>
@@ -355,10 +395,10 @@
                     <div class="absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out" :class="currentSlide === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0'">
                         <img src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=800&q=80" alt="MacBook Promotion" class="w-full h-full object-cover">
                         <div class="absolute inset-0 bg-gradient-to-r from-nexa-dark/80 to-transparent"></div>
-                        <div class="absolute inset-0 p-10 flex flex-col justify-center max-w-sm">
-                            <span class="text-nexa-primary font-bold uppercase tracking-widest text-sm mb-2 drop-shadow-md">New Arrival 2026</span>
-                            <h2 class="text-white text-4xl font-extrabold leading-tight mb-4 drop-shadow-lg">Super Thin.<br>M3 Power.</h2>
-                            <p class="text-gray-200 text-sm mb-8 drop-shadow">Experience the ultimate performance with the new generation of processors.</p>
+                        <div class="absolute inset-0 p-6 md:p-10 flex flex-col justify-center max-w-sm">
+                            <span class="text-nexa-primary font-bold uppercase tracking-widest text-xs md:text-sm mb-2 drop-shadow-md">New Arrival 2026</span>
+                            <h2 class="text-white text-3xl md:text-4xl font-extrabold leading-tight mb-2 md:mb-4 drop-shadow-lg">Super Thin.<br>M3 Power.</h2>
+                            <p class="text-gray-200 text-xs md:text-sm mb-6 md:mb-8 drop-shadow">Experience the ultimate performance with the new generation of processors.</p>
                             <a href="#" class="bg-white text-nexa-dark px-8 py-3 rounded-full w-max font-bold hover:bg-nexa-primary hover:text-white transition-colors shadow-lg">Shop Now</a>
                         </div>
                     </div>
@@ -367,10 +407,10 @@
                     <div class="absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out" :class="currentSlide === 1 ? 'opacity-100 z-10' : 'opacity-0 z-0'">
                         <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80" alt="Sneaker Promotion" class="w-full h-full object-cover object-center">
                         <div class="absolute inset-0 bg-gradient-to-l from-red-900/80 to-red-500/20"></div>
-                        <div class="absolute inset-0 p-10 flex flex-col justify-center items-end text-right">
-                            <span class="text-white font-bold uppercase tracking-widest text-sm mb-2 bg-red-600 px-3 py-1 rounded">Flash Deal</span>
-                            <h2 class="text-white text-4xl font-extrabold leading-tight mb-4 drop-shadow-lg max-w-sm">Air Max Collection <br>Up To 40% Off</h2>
-                            <p class="text-gray-100 text-sm mb-8 drop-shadow max-w-xs">Limited time offer on all premium athletic footwear.</p>
+                        <div class="absolute inset-0 p-6 md:p-10 flex flex-col justify-center items-end text-right">
+                            <span class="text-white font-bold uppercase tracking-widest text-[10px] md:text-sm mb-2 bg-red-600 px-2 flex md:px-3 py-1 rounded">Flash Deal</span>
+                            <h2 class="text-white text-3xl md:text-4xl font-extrabold leading-tight mb-2 md:mb-4 drop-shadow-lg max-w-sm">Air Max Collection <br>Up To 40% Off</h2>
+                            <p class="text-gray-100 text-xs md:text-sm mb-6 md:mb-8 drop-shadow max-w-xs">Limited time offer on all premium athletic footwear.</p>
                             <a href="#" class="bg-nexa-dark text-white px-8 py-3 rounded-full w-max font-bold hover:bg-white hover:text-nexa-dark transition-colors shadow-lg">Discover More</a>
                         </div>
                     </div>
@@ -384,9 +424,9 @@
             </div>
 
             <!-- Column 3: Side Banner (25%) -->
-            <div class="w-full lg:w-1/4 h-[200px] lg:h-full flex flex-col gap-6">
+            <div class="w-full lg:w-1/4 flex flex-col sm:flex-row lg:flex-col gap-4 lg:gap-6">
                 <!-- Top Mini Banner -->
-                <div class="relative h-1/2 rounded-lg overflow-hidden group">
+                <div class="relative h-[200px] sm:h-[250px] lg:h-1/2 w-full sm:w-1/2 lg:w-full rounded-lg overflow-hidden group">
                     <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500&q=80" alt="Smartwatch" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors"></div>
                     <div class="absolute inset-0 p-6 flex flex-col justify-center">
@@ -396,7 +436,7 @@
                     </div>
                 </div>
                 <!-- Bottom Promo (Coupon Style) -->
-                <div class="relative h-1/2 rounded-lg bg-nexa-primary text-white p-6 flex flex-col justify-center items-center text-center border-2 border-dashed border-white/30 hover:border-white/60 transition-colors cursor-pointer relative overflow-hidden">
+                <div class="relative h-[200px] sm:h-[250px] lg:h-1/2 w-full sm:w-1/2 lg:w-full rounded-lg bg-nexa-primary text-white p-6 flex flex-col justify-center items-center text-center border-2 border-dashed border-white/30 hover:border-white/60 transition-colors cursor-pointer overflow-hidden">
                     <div class="absolute top-0 right-0 w-16 h-16 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
                     <div class="absolute bottom-0 left-0 w-24 h-24 bg-nexa-dark/20 rounded-full translate-y-1/2 -translate-x-1/2"></div>
                     
@@ -416,7 +456,7 @@
          SERVICE ROW
     =========================================== -->
     <section class="max-w-[1400px] mx-auto px-4 py-6">
-        <div class="bg-white rounded-lg shadow-sm border border-nexa-border p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 divide-y md:divide-y-0 md:divide-x divide-nexa-border">
+        <div class="bg-white rounded-lg shadow-sm border border-nexa-border p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 divide-y sm:divide-y-0 lg:divide-x divide-nexa-border">
             <div class="flex items-center gap-4 py-2 px-4 group cursor-pointer lg:justify-center">
                 <div class="w-12 h-12 rounded-full bg-nexa-light flex items-center justify-center flex-shrink-0 group-hover:bg-nexa-primary transition-colors">
                     <i class="ph ph-rocket-launch text-2xl text-nexa-primary group-hover:text-white transition-colors"></i>
@@ -488,17 +528,28 @@
                 </div>
             </a>
             
-            <!-- Small Banner (3 cols - App download look) -->
-            <div class="md:col-span-3 h-[250px] relative rounded-lg overflow-hidden bg-nexa-dark flex flex-col justify-center items-center text-center p-6 border border-nexa-border">
-                <div class="w-16 h-16 bg-white p-2 rounded-lg mb-4 flex-shrink-0">
-                    <!-- Generic QR representation -->
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg" alt="App QR" class="w-full h-full">
-                </div>
-                <h3 class="text-white font-bold mb-1">Download App</h3>
-                <p class="text-nexa-muted text-xs mb-4">Get 20% off your first order on the NexaMarket app.</p>
-                <div class="flex gap-2">
-                    <i class="ph ph-apple-logo text-2xl text-white hover:text-nexa-primary cursor-pointer transition-colors"></i>
-                    <i class="ph ph-android-logo text-2xl text-white hover:text-nexa-success cursor-pointer transition-colors"></i>
+            <!-- Small Banner (3 cols - Premium App Promo) -->
+            <div class="md:col-span-3 h-[250px] relative rounded-lg overflow-hidden bg-gradient-to-br from-nexa-dark to-[#1e1b4b] flex flex-col justify-center items-start text-left p-8 border border-nexa-border shadow-lg group">
+                <!-- Decorative Background Elements -->
+                <div class="absolute -right-8 -top-8 w-32 h-32 bg-nexa-primary/20 rounded-full blur-2xl group-hover:bg-nexa-primary/30 transition-colors"></div>
+                <div class="absolute -left-8 -bottom-8 w-24 h-24 bg-nexa-accent/20 rounded-full blur-xl group-hover:bg-nexa-accent/30 transition-colors"></div>
+                
+                <div class="relative z-10">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i class="ph-fill ph-device-mobile text-nexa-primary text-2xl"></i>
+                        <span class="text-nexa-primary font-bold tracking-widest text-[10px] uppercase">NexaMarket App</span>
+                    </div>
+                    <h3 class="text-white text-2xl font-bold mb-2 leading-tight">Shop Anywhere,<br>Anytime.</h3>
+                    <p class="text-nexa-light/80 text-xs mb-5 max-w-[200px] leading-relaxed">Get 20% off your first in-app purchase with code <span class="text-white font-bold select-all">APP20</span>.</p>
+                    
+                    <div class="flex gap-3">
+                        <a href="#" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white rounded p-2 flex items-center justify-center transition-colors backdrop-blur-sm tooltip-trigger" title="Download on App Store">
+                            <i class="ph-fill ph-apple-logo text-xl"></i>
+                        </a>
+                        <a href="#" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white rounded p-2 flex items-center justify-center transition-colors backdrop-blur-sm tooltip-trigger" title="Get it on Google Play">
+                            <i class="ph-fill ph-google-play-logo text-xl text-nexa-success"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -895,7 +946,7 @@
                     </div>
 
                     <!-- Product 3 -->
-                    <div class="product-card group relative flex flex-col h-full hover:shadow-hover transition-shadow bg-white rounded p-3 lg:p-4 border border-transparent hover:border-nexa-border hidden md:flex">
+                    <div class="product-card group relative flex flex-col h-full hover:shadow-hover transition-shadow bg-white rounded p-3 lg:p-4 border border-transparent hover:border-nexa-border flex">
                         <div class="relative h-40 lg:h-48 mb-3 overflow-hidden rounded bg-nexa-light flex items-center justify-center">
                             <!-- Using a placeholder pattern as generic product fallback -->
                             <img src="https://images.unsplash.com/photo-1584916201218-f4242ceb4809?w=300&q=80" alt="Bag" class="max-w-full max-h-full object-contain primary-img mix-blend-multiply">
@@ -916,7 +967,7 @@
                     </div>
 
                     <!-- Product 4 -->
-                    <div class="product-card group relative flex flex-col h-full hover:shadow-hover transition-shadow bg-white rounded p-3 lg:p-4 border border-transparent hover:border-nexa-border hidden lg:flex">
+                    <div class="product-card group relative flex flex-col h-full hover:shadow-hover transition-shadow bg-white rounded p-3 lg:p-4 border border-transparent hover:border-nexa-border flex">
                         <div class="relative h-40 lg:h-48 mb-3 overflow-hidden rounded bg-nexa-light flex items-center justify-center">
                             <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=300&q=80" alt="Glasses" class="max-w-full max-h-full object-contain primary-img mix-blend-multiply">
                             <div class="action-buttons absolute bottom-2 left-0 right-0 flex justify-center gap-2 z-20">
